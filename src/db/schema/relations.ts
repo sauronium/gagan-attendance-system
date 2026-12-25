@@ -30,7 +30,7 @@ import {
   officeLocations,
   shifts,
 } from "./people";
-import { auditLog } from "./system";
+import { auditLog, plantShareLinks } from "./system";
 
 // Relations power `db.query.<table>.findMany({ with: { … } })`. They add no
 // database constraints; the foreign keys live on the table definitions.
@@ -453,5 +453,13 @@ export const auditLogRelations = relations(auditLog, ({ one }) => ({
     fields: [auditLog.actorId],
     references: [employees.id],
     relationName: "audit_actor",
+  }),
+}));
+
+export const plantShareLinksRelations = relations(plantShareLinks, ({ one }) => ({
+  creator: one(employees, {
+    fields: [plantShareLinks.createdBy],
+    references: [employees.id],
+    relationName: "plant_share_link_creator",
   }),
 }));

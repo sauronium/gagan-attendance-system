@@ -15,6 +15,13 @@
       "when": 1795373169996,
       "tag": "0001_location_tags",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798226778539,
+      "tag": "0002_plant_share_links",
+      "breakpoints": true
     }
   ]
 }

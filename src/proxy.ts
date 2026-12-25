@@ -14,8 +14,11 @@ import { isLocalHost, isScannerPath, isUnwantedBot } from "@/lib/bots";
 //    server action still checks it through requireViewer() / requireRole()
 //    in src/lib/session.ts.
 
-/** Pages reachable without signing in. */
-const PUBLIC_PATHS = [/^\/login(?:\/|$)/, /^\/api\/auth(?:\/|$)/, /^\/manifest\.webmanifest$/];
+/**
+ * Pages reachable without signing in. /share/… pages are for clients: each
+ * one checks the token in its URL itself.
+ */
+const PUBLIC_PATHS = [/^\/login(?:\/|$)/, /^\/api\/auth(?:\/|$)/, /^\/share\//, /^\/manifest\.webmanifest$/];
 
 const NO_INDEX = "noindex, nofollow, noarchive, nosnippet, noimageindex";
 

@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The RO plant module has its own stylesheet and no Tailwind classes. */
+@source not "../modules/ro-plant";
+
 /* Light theme only. Nothing adds .dark, so the shadcn components'
    dark: styles never apply (and don't follow the OS setting). */
 @custom-variant dark (&:is(.dark *));

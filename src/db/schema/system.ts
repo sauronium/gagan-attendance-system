@@ -1,7 +1,8 @@
-import { index, mysqlTable, varchar } from "drizzle-orm/mysql-core";
+import { index, mysqlTable, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 import {
   createdAt,
+  dateTime,
   id,
   json,
   ref,
@@ -45,3 +46,24 @@ export const appSettings = mysqlTable("app_settings", {
   updatedBy: ref().references(() => employees.id),
   updatedAt: timestamps().updatedAt,
 });
+
+/**
+ * Links that show the RO plant model to someone without a login. A link
+ * works while its row exists and `expiresAt` hasn't passed; removing a link
+ * deletes the row (the audit log keeps the history).
+ */
+export const plantShareLinks = mysqlTable(
+  "plant_share_links",
+  {
+    id: id(),
+    /** Random part of the URL. Kept readable so the link can be copied again. */
+    token: varchar({ length: 64 }).notNull(),
+    /** Who the link is for; only shown to admins. */
+    label: varchar({ length: 150 }).notNull(),
+    /** Null = permanent. */
+    expiresAt: dateTime(),
+    createdBy: ref().notNull().references(() => employees.id),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("plant_share_links_token_uq").on(t.token)],
+);
