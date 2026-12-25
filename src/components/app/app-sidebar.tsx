@@ -6,6 +6,7 @@ import {
   CalendarCheckIcon,
   CalendarOffIcon,
   ClipboardListIcon,
+  DropletsIcon,
   LayoutDashboardIcon,
   MapPinnedIcon,
   MessageSquareTextIcon,
@@ -71,6 +72,7 @@ const groups: { label: string; items: NavItem[] }[] = [
       { href: "/amc", label: "AMC & service", icon: WrenchIcon },
       { href: "/complaints", label: "Complaints", icon: BellRingIcon, badgeKey: "complaints" },
       { href: "/messages", label: "Messages", icon: MessageSquareTextIcon },
+      { href: "/ro-plant", label: "RO plant", icon: DropletsIcon },
     ],
   },
   {

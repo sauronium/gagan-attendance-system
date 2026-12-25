@@ -58,12 +58,16 @@ npx skills experimental_install
 
 | Role | Lands on | Can |
 |---|---|---|
-| Super Admin | `/dashboard` | Everything, incl. settings, templates and audit log |
-| Office Admin | `/dashboard` | People, attendance, leave, clients, AMC, messages |
+| Super Admin | `/dashboard` | Everything, incl. settings, templates, audit log and RO plant share links |
+| Office Admin | `/dashboard` | People, attendance, leave, clients, AMC, messages, RO plant model |
 | Employee | `/me` | Check in/out, leave, field visits (field staff), history |
 | AMC Technician | `/me` | Employee features plus assigned service jobs |
 
 Self sign-up is disabled. Admins create logins on **Employees → Add employee**.
+
+## RO plant model and client links
+
+**RO plant** in the admin sidebar shows the interactive 3D plant. The model is part of this project: `src/modules/ro-plant` holds its source (React UI, three.js engine, process model, styles), and `src/components/ro-plant/plant-viewer.tsx` places it on a page. It started as a copy of `ro-plant-twin` from the ro-plant repository; changes made here don't flow back there. The teardown sheets are ready-made drawings in `sheets/svg` (each sheet exploded and assembled), downloaded one at a time when opened; after redrawing them in the ro-plant repository, copy the SVGs here and refresh `sheets/html.ts` from the viewer page. On its **Share links** tab the Super Admin creates links for clients: `/share/ro-plant/<token>` opens the model without a login and shows nothing else from the app. A link is either timed or permanent, and removing it stops it working at once for anyone who opens or reloads it. Links use `NEXT_PUBLIC_APP_URL` as their address.
 
 ## Scheduled jobs
 
@@ -183,11 +187,13 @@ src/
   app/(auth)/login        sign-in
   app/(admin)/…           admin portal (dashboard, attendance, leave, visits,
                           employees, clients, amc, complaints, messages,
-                          settings, audit)
+                          settings, audit, ro-plant)
+  app/share/…             public pages opened with a share link
   app/(staff)/me/…        mobile staff app
   app/api/…               auth, files, exports, cron
   components/ui           shadcn/ui primitives
   components/app          shared app components (badges, tables, dialogs…)
+  modules/ro-plant        3D RO plant model (three.js), self-contained
   db/schema               Drizzle tables + relations
   lib/                    auth, session, time, sms, storage, rules, labels
   server/                 server-only data and business logic
